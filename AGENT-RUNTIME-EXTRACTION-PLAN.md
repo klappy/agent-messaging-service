@@ -109,7 +109,7 @@ PR-3  [klappy/klappy.dev]
       and "Truthkit-derived roles" rows at klappy/agent-runtime. Add a "See Also"
       entry pointing canon/methods/persona-shaped-agent-runtime at the runtime
       repo as the canonical implementation.
-        ↓ gate: canon-only PR; passes oddkit_audit + standard validator gauntlet
+        ↓ gate: canon-only PR; passes oddkit execute{action:audit} + standard validator gauntlet
 
 PR-4  [klappy/agent-runtime]
       Add canon/personas/oddie.yaml — first concrete profile per the schema in
@@ -143,7 +143,7 @@ PR-5  [klappy/agent-messaging-service]
 | Truthkit launches before runtime stabilizes, forces multi-brand split mid-flight | D6 explicitly defers brand split. If Truthkit needs its own runtime, fork at that point — no work in this extraction locks against that. |
 | Cloudflare account / wrangler config delays new-repo deploy | Reuse existing Klappy Cloudflare account; runtime.klappy.dev is just another Worker; minimal new ops. |
 | `git filter-repo` history extraction loses commits or breaks blame | Run on a clone first; verify commit count and blame samples before pushing to new repo. Operator override: acceptable to start with shallow history if `filter-repo` proves brittle. |
-| New repo's canon goes stale because nobody updates it | oddkit_audit running in CI against `canon/` (matches AMS pattern). |
+| New repo's canon goes stale because nobody updates it | oddkit execute{action:audit} running in CI against `canon/` (matches AMS pattern). |
 | Cost-reframe thread concludes audit-gate stays on Worker substrate (contradicting current direction) | Extraction is robust to either outcome — audit-gate is one of many potential consumers, not load-bearing on extraction. |
 | First non-Oddie persona profile reveals schema gap | Schema is illustrative per canon §"The Persona Profile"; refinement is expected, not a blocker. Add canon-decision in runtime repo to record the gap. |
 | Subscribed session type not yet supported (PR #93 only does one_shot) | TinCan observer deployment will need this; treat as runtime-repo backlog item, not an extraction blocker. |

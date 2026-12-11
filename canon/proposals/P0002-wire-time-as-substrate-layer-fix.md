@@ -20,7 +20,7 @@ status: proposed
 
 ## Description
 
-The chat completion message format every AI model uses to perceive conversation history has no timestamps. Every chat app since IRC in 1988 timestamps messages; every database row has `created_at`; every web server log starts with a timestamp. The agent-conversation format is the exception, and the consequence is documented in `klappy://canon/observations/time-blindness-axiom-violation` — models cannot observe time, so they fabricate timelines from context clues. oddkit responded by stamping `server_time` in every tool response and shipping `oddkit_time` as a stateless tool. The fix worked at the tool layer.
+The chat completion message format every AI model uses to perceive conversation history has no timestamps. Every chat app since IRC in 1988 timestamps messages; every database row has `created_at`; every web server log starts with a timestamp. The agent-conversation format is the exception, and the consequence is documented in `klappy://canon/observations/time-blindness-axiom-violation` — models cannot observe time, so they fabricate timelines from context clues. oddkit responded by stamping `server_time` in every tool response and shipping `oddkit execute{action:time}` as a stateless tool. The fix worked at the tool layer.
 
 AMS is one layer down. AMS is itself a messaging format — agents emit tokens, AMS routes them, peers receive. The same time-blindness applies: a stateless or memory-compressed agent receiving a stream of token frames cannot reconstruct the chronology of those tokens from its own state. It needs the wire to carry the clock.
 
@@ -57,11 +57,11 @@ The work is therefore not "add a new primitive." It is "elevate an existing unde
 2. **Expand frame coverage** to add `ts` on `joined`, `stream_joined`, and `stream_left`. Keep it on `token` and `stream_metadata` (where it already lives, modulo `stream_metadata`'s broadcast path landing). Do not add to `pong` (control echo, not a state event).
 3. **Lift `ts` to conformance MUST** in `ams://canon/constraints/wire-conformance`. A conforming broker must stamp `ts` on every state-event server-pushed frame; the value must be UTC ISO 8601 with millisecond-or-better precision; values within a single stream must be monotonically non-decreasing.
 4. **Prohibit sender-claimed `ts`** at the wire layer. The broker's `ts` is not derived from anything the client sends. If sender-claimed time is ever wanted (skew detection, claim-vs-stamped delta), it gets a different field name in a separate proposal — not this one.
-5. **Document the lineage** in a companion canon decision: this is the substrate-layer application of the same time-blindness fix `oddkit_time` and `server_time` made at the tool layer. The decision encodes why the wire takes responsibility for time, why it is broker-authoritative, and why the orthogonal-VAS thesis depends on it.
+5. **Document the lineage** in a companion canon decision: this is the substrate-layer application of the same time-blindness fix `oddkit execute{action:time}` and `server_time` made at the tool layer. The decision encodes why the wire takes responsibility for time, why it is broker-authoritative, and why the orthogonal-VAS thesis depends on it.
 
 ## Why This Is the Substrate-Layer Fix
 
-`klappy://canon/observations/time-blindness-axiom-violation` names the problem: models infer time from context clues; this violates Axiom 1 (Reality Is Sovereign) and Axiom 4 (You Cannot Verify What You Did Not Observe). The implementation insight from `klappy://writings/we-forgot-to-give-ai-a-clock` is that the fix has three possible layers: a tool the model can call (`oddkit_time`), a skill that teaches discipline, a harness that injects time evidence automatically. The essay's punchline: *the real fix is upstream — timestamps in the message format.*
+`klappy://canon/observations/time-blindness-axiom-violation` names the problem: models infer time from context clues; this violates Axiom 1 (Reality Is Sovereign) and Axiom 4 (You Cannot Verify What You Did Not Observe). The implementation insight from `klappy://writings/we-forgot-to-give-ai-a-clock` is that the fix has three possible layers: a tool the model can call (`oddkit execute{action:time}`), a skill that teaches discipline, a harness that injects time evidence automatically. The essay's punchline: *the real fix is upstream — timestamps in the message format.*
 
 AMS is the message format for agent-to-agent communication. The fix the essay couldn't make at the OpenAI chat-completion API surface, AMS can make at the agent-messaging-substrate surface. Every chat app since 1988 timestamps messages; AMS catches up to that floor by *specifying* what the reference implementation already does and *expanding* it to every state-event frame. The novelty is not the field — broker-stamped timestamps are forty-year-old plumbing in Kafka (`LogAppendTime`), NATS JetStream (publish time), Pub/Sub (`publishTime`), SQS (`SentTimestamp`). The novelty is the canon argument: at the substrate layer, broker-stamped time is the orthogonal primitive that makes stateless and memory-compressed agents workable on the wire without taking a position on their internal architecture.
 
@@ -159,8 +159,8 @@ These are explicitly *not* answered by this proposal and are flagged for separat
 Before P0002 graduates from `proposed` to `accepted`:
 
 - [ ] Operator review and explicit accept signal.
-- [ ] `oddkit_challenge` at `mode=canon-tier-1` against the final draft (not this skeleton).
-- [ ] `oddkit_audit` clean across `writings/` and the proposal file.
+- [ ] `oddkit execute{action:challenge}` at `mode=canon-tier-1` against the final draft (not this skeleton).
+- [ ] `oddkit execute{action:audit}` clean across `writings/` and the proposal file.
 - [ ] Verification re-run that the reference broker's `ts` stamp behavior hasn't drifted since 2026-05-06.
 - [ ] No outstanding tension with `operator-as-subscriber`, confirmed (operator subscriber receives stamped peer-stream frames identically; verified during planning).
 

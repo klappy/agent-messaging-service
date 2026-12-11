@@ -54,7 +54,7 @@ Tier assignments follow the upstream convention: Tier 1 for irreversible / load-
 
 The overlay is in good shape when:
 
-- A reader who knows oddkit can run `oddkit_search` with this overlay's URL and find the AMS-specific decisions, constraints, and conventions without having to read the long-form spec docs.
+- A reader who knows oddkit can run `oddkit execute{action:search}` with this overlay's URL and find the AMS-specific decisions, constraints, and conventions without having to read the long-form spec docs.
 - Every load-bearing decision in the long-form spec docs has a canon counterpart that is shorter, more rule-shaped, and addressable by URI.
 - The two-conversational-AI-assistants use case (the SPEC §3.2 demo gate) is covered by canon convention articles that an implementer can read before building, not just discover after they hit the failure mode.
 

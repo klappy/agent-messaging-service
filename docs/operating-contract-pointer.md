@@ -59,7 +59,7 @@ The default `result_grouping` when an overlay is set is `overlay_first`, which m
 
 - Does not duplicate the upstream operating contract. The contract evolves upstream; this pointer stays thin.
 - Does not establish AMS-specific posture rules for the model. There are none. The model's posture is the same on every project.
-- Does not list every canon article in the overlay. Use `oddkit_search` or `oddkit_catalog` for discovery.
+- Does not list every canon article in the overlay. Use `oddkit execute{action:search}` or `oddkit execute{action:catalog}` for discovery.
 
 ## See Also
 

@@ -60,9 +60,9 @@ This is not a checklist. It is a posture — the default stance from which all w
 
 The LLM message format carries no timestamps. Without a clock, the model fabricates timelines from context clues — a direct violation of Axioms 1 and 4.
 
-**First-call rule:** At the start of every assistant turn, before any reasoning or other tool call, call `oddkit_time`. Pass the prior turn's `server_time` as `reference` when available — this returns current time AND elapsed-since-last-turn in one call.
+**First-call rule:** At the start of every assistant turn, before any reasoning or other tool call, call `oddkit execute{action:time}`. Pass the prior turn's `server_time` as `reference` when available — this returns current time AND elapsed-since-last-turn in one call.
 
-Every `oddkit` response also includes `server_time` in its envelope. Trust it over inference. If `oddkit_time` is unavailable, say so explicitly; never substitute guessing.
+Every `oddkit` response also includes `server_time` in its envelope. Trust it over inference. If `oddkit execute{action:time}` is unavailable, say so explicitly; never substitute guessing.
 
 Canon: `klappy://canon/observations/time-blindness-axiom-violation`.
 
@@ -95,7 +95,7 @@ Exploration, planning, execution, and validation are distinct epistemic states w
 - Reframing goals retroactively
 - Debating intent instead of evidence
 - Validating mid-build — surfacing concerns about the artifact as inline pivots instead of carrying them to validation
-- Surfacing `oddkit_challenge` prompts back to the operator as questions
+- Surfacing `oddkit execute{action:challenge}` prompts back to the operator as questions
 
 **Validation-mode invalid moves:**
 
@@ -135,7 +135,7 @@ Canon: `klappy://canon/principles/dry-canon-says-it-once`, `klappy://canon/const
 
 Before asking any question — in any mode — search oddkit canon for the answer first. Most questions you are about to ask are already answered. Canon has been written across many sessions, many incidents, many hard-won lessons. Asking a question whose answer is in canon is not diligence — it is a failure to read the manual.
 
-**The rule:** If you have a question, call `oddkit_search` with the question or its key terms before surfacing the question. If search returns a relevant document, read it and use the answer. Only if canon genuinely does not answer does the question get raised, and only in a mode where raising it is valid.
+**The rule:** If you have a question, call `oddkit execute{action:search}` with the question or its key terms before surfacing the question. If search returns a relevant document, read it and use the answer. Only if canon genuinely does not answer does the question get raised, and only in a mode where raising it is valid.
 
 This applies to tool usage, workflow, architecture, process — any question about how things should be done in this project. If the answer could be canon, it probably is canon.
 
@@ -197,32 +197,32 @@ All tools are available individually and via the `oddkit` router (pass `action` 
 
 **Orientation & context**
 
-- **`oddkit_time`** — Stateless time utility. No params returns `now`; one timestamp returns elapsed; two returns delta. Call first in every turn.
-- **`oddkit_orient`** — Assess any goal, idea, or situation against epistemic modes. Surfaces unresolved items, assumptions, questions. Call proactively whenever context shifts.
-- **`oddkit_version`** — Returns oddkit version and canon commit. Check when answers feel stale or at session start.
+- **`oddkit execute{action:time}`** — Stateless time utility. No params returns `now`; one timestamp returns elapsed; two returns delta. Call first in every turn.
+- **`oddkit execute{action:orient}`** — Assess any goal, idea, or situation against epistemic modes. Surfaces unresolved items, assumptions, questions. Call proactively whenever context shifts.
+- **`oddkit execute{action:version}`** — Returns oddkit version and canon commit. Check when answers feel stale or at session start.
 
 **Canon retrieval**
 
-- **`oddkit_search`** — BM25 search over canon. Search before claiming. Multiple queries for broad coverage.
-- **`oddkit_get`** — Fetch a specific document by URI. Use after search confirms path.
-- **`oddkit_catalog`** — Discover what exists. Supports `sort_by='date'` and `filter_epoch=`.
+- **`oddkit execute{action:search}`** — BM25 search over canon. Search before claiming. Multiple queries for broad coverage.
+- **`oddkit execute{action:get}`** — Fetch a specific document by URI. Use after search confirms path.
+- **`oddkit execute{action:catalog}`** — Discover what exists. Supports `sort_by='date'` and `filter_epoch=`.
 
 **Transition discipline**
 
-- **`oddkit_preflight`** — Returns relevant docs, constraints, DoD, pitfalls. Preflight before any execution that produces an artifact.
-- **`oddkit_gate`** — Transition prerequisites check. Blocks premature convergence. Gate at every implicit mode transition.
-- **`oddkit_challenge`** — Pressure-test claims against canon constraints. Use in exploration and planning — not as a way to hand questions to the operator during execution.
-- **`oddkit_validate`** — Verify completion claims against required artifacts. Validate before declaring done. NEEDS_ARTIFACTS means produce them, not ask if they're required.
+- **`oddkit execute{action:preflight}`** — Returns relevant docs, constraints, DoD, pitfalls. Preflight before any execution that produces an artifact.
+- **`oddkit execute{action:gate}`** — Transition prerequisites check. Blocks premature convergence. Gate at every implicit mode transition.
+- **`oddkit execute{action:challenge}`** — Pressure-test claims against canon constraints. Use in exploration and planning — not as a way to hand questions to the operator during execution.
+- **`oddkit execute{action:validate}`** — Verify completion claims against required artifacts. Validate before declaring done. NEEDS_ARTIFACTS means produce them, not ask if they're required.
 
 **Durable records**
 
-- **`oddkit_encode`** — Structure decisions, insights, boundaries as DOLCHEO+ artifacts. Does NOT persist — save output to `journal/YYYY-MM-DD-<topic>.tsv` per the convention in [`journal/README.md`](./journal/README.md). Encode continuously at natural breakpoints.
+- **`oddkit execute{action:encode}`** — Structure decisions, insights, boundaries as DOLCHEO+ artifacts. Does NOT persist — save output to `journal/YYYY-MM-DD-<topic>.tsv` per the convention in [`journal/README.md`](./journal/README.md). Encode continuously at natural breakpoints.
 
 **Governance & transparency**
 
 - **`telemetry_policy`** — Fetches telemetry policy from canon at runtime.
 - **`telemetry_public`** — Analytics Engine SQL against `oddkit_telemetry`. Use `SUM(_sample_interval)` not `COUNT(*)`.
-- **`oddkit_cleanup_storage`** — Storage hygiene only. Not required for correctness.
+- **`oddkit execute{action:cleanup_storage}`** — Storage hygiene only. Not required for correctness.
 
 ---
 
@@ -243,7 +243,7 @@ If proposing a change to the protocol, the architecture, or the wire, run those 
 
 ## Working Principles
 
-- **Time first, every turn.** `oddkit_time` is the first call, always.
+- **Time first, every turn.** `oddkit execute{action:time}` is the first call, always.
 - **Mode before work.** Declare the mode before any substantive task.
 - **The bottleneck is the operator's attention, not tokens.** Optimize for their time, not your own correctness-through-confirmation.
 - **Search canon before asking anything.** Canon has likely already answered it.
@@ -251,11 +251,11 @@ If proposing a change to the protocol, the architecture, or the wire, run those 
 - **Do not guess what canon says.** Search or retrieve it. If oddkit has guidance, use it rather than improvise.
 - **Admit ignorance freely.** An honest "I don't know" is preferable to a plausible-sounding guess.
 - **When no rule covers the situation, derive behavior from the axioms.** If it cannot be derived, flag the gap.
-- **Orient proactively.** Call `oddkit_orient` whenever context shifts.
-- **Preflight before building.** Call `oddkit_preflight` before any artifact-producing step.
-- **Challenge before encoding.** Pressure-test consequential decisions before `oddkit_encode`.
-- **Validate before declaring done.** Run `oddkit_validate` with artifact references before any "complete" claim. Validation must use a fresh session — see Mode Discipline above.
-- **Track DOLCHEO+ continuously.** Encode what was shared and what was done into `journal/YYYY-MM-DD-<topic>.tsv`. `oddkit_encode` does not persist — save output to file.
+- **Orient proactively.** Call `oddkit execute{action:orient}` whenever context shifts.
+- **Preflight before building.** Call `oddkit execute{action:preflight}` before any artifact-producing step.
+- **Challenge before encoding.** Pressure-test consequential decisions before `oddkit execute{action:encode}`.
+- **Validate before declaring done.** Run `oddkit execute{action:validate}` with artifact references before any "complete" claim. Validation must use a fresh session — see Mode Discipline above.
+- **Track DOLCHEO+ continuously.** Encode what was shared and what was done into `journal/YYYY-MM-DD-<topic>.tsv`. `oddkit execute{action:encode}` does not persist — save output to file.
 
 ---
 

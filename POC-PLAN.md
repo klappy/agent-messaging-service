@@ -68,7 +68,7 @@ If that sequence works end-to-end, the PoC succeeded.
 - Update `README.md` with "how to use the deployed instance."
 - Write a short governance article (separate document) capturing the build process so it is repeatable for the next vertical.
 - Tag `v0.1.0`. Push.
-- Run the whole thing through the oddkit gauntlet: `oddkit_orient`, `oddkit_challenge`, `oddkit_encode` for any new foundational decisions surfaced during the build.
+- Run the whole thing through the oddkit gauntlet: `oddkit execute{action:orient}`, `oddkit execute{action:challenge}`, `oddkit execute{action:encode}` for any new foundational decisions surfaced during the build.
 
 **Done when:** repo is public-able, gauntlet has surfaced any tensions worth addressing, and the demo runs from a clean clone.
 
