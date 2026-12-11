@@ -49,9 +49,9 @@ The schema follows `klappy://canon/methods/persona-shaped-agent-runtime §The Pe
 
 - **`persona`** — A stable identifier. The runtime cross-checks this against the URI's last segment as a drift-detection step per the runtime contract.
 - **`version`** — Integer. Bumped when the system prompt URI changes or the surface contract changes in a breaking way. Currently `1`.
-- **`system_prompt_uri`** — Points at the AMS-side constraint canon (`output-artifact-format-validation-via-spawned-agent-session`) that defines the persona's task. The runtime resolves this URI via `oddkit_get` and prepends a small persona-identity header before passing it to the agent session.
+- **`system_prompt_uri`** — Points at the AMS-side constraint canon (`output-artifact-format-validation-via-spawned-agent-session`) that defines the persona's task. The runtime resolves this URI via `oddkit execute{action:get}` and prepends a small persona-identity header before passing it to the agent session.
 - **`role: validator`** — Per `klappy://canon/methods/spawned-agent-session-runtime-contract §Role`. Read-only, fresh-context, structured-output required. Mutating tools (file edits, repo writes, MCP tools tagged `mutates`) are filtered out by the runtime before the session is spawned.
-- **`mcp_servers.operational: [oddkit]`** — The persona's load-bearing MCP wiring. The agent needs `oddkit_get` and `oddkit_search` to fetch canonical format definitions at audit time and to ground any cross-references. No raw GitHub fetches; canon URIs are resolved through the URI scheme.
+- **`mcp_servers.operational: [oddkit]`** — The persona's load-bearing MCP wiring. The agent needs `oddkit execute{action:get}` and `oddkit execute{action:search}` to fetch canonical format definitions at audit time and to ground any cross-references. No raw GitHub fetches; canon URIs are resolved through the URI scheme.
 - **`mcp_servers.task_relevant: []`** — Empty. The agent has no task-specific (per-invocation) MCP servers beyond the operational set. The PR diff is passed inline by the runtime; the agent does not need a GitHub MCP to read it.
 - **`knowledge_bases: [klappy://, ams://]`** — Both upstream Tier-1 canon and AMS-side adoption canon are in scope. Format definitions live in either side; the agent must be able to resolve URIs from both.
 - **`surface_profiles.audit`** — One surface. `density: medium` — verdicts include the canonical rule and the specific drift, but do not transcribe entire files. `structured_output: required` — the agent must emit a single fenced JSON block matching the output contract. `max_emissions_per_session: 1` — one verdict per audit, no chatter. `output_schema` points at the constraint doc's `§How the Audit Runs` for the JSON shape.
@@ -61,7 +61,7 @@ The schema follows `klappy://canon/methods/persona-shaped-agent-runtime §The Pe
 
 This persona speaks as **Oddie**, the methodology personification governed by `klappy://canon/voice/oddie-the-river-guide`. The voice canon is upstream and authoritative. **This document does not restate it.** When the upstream voice canon evolves (Oddie's register, banned moves, signature moves, emoji discipline), this persona inherits the evolution at the next audit invocation without a canon edit here.
 
-The agent's system prompt — composed by the runtime from this persona's `system_prompt_uri` — instructs the agent to speak as Oddie and points at the upstream voice canon by URI. The agent resolves the voice canon via `oddkit_get` if it needs to ground a register call mid-audit. No local copy is maintained.
+The agent's system prompt — composed by the runtime from this persona's `system_prompt_uri` — instructs the agent to speak as Oddie and points at the upstream voice canon by URI. The agent resolves the voice canon via `oddkit execute{action:get}` if it needs to ground a register call mid-audit. No local copy is maintained.
 
 **What this means in practice for audit verdict comments on PRs:**
 
@@ -80,7 +80,7 @@ The runtime hands the agent an envelope with:
 
 1. **System prompt**: the persona-identity header (this persona, version, role) followed by the full text of `ams://canon/constraints/output-artifact-format-validation-via-spawned-agent-session`.
 2. **User message**: PR coordinates (owner, repo, number, sha) + the PR diff (head+tail-capped) + a reminder of the output contract.
-3. **MCP**: oddkit wired through the Anthropic native MCP connector. The agent calls `oddkit_get` and `oddkit_search` at will.
+3. **MCP**: oddkit wired through the Anthropic native MCP connector. The agent calls `oddkit execute{action:get}` and `oddkit execute{action:search}` at will.
 
 The agent identifies the in-scope files from the diff, fetches the canonical format definitions for each, and produces the verdict. The agent does not call out to anything else — no GitHub API, no other MCP server, no raw HTTP. If the agent needs canon, it goes through oddkit.
 

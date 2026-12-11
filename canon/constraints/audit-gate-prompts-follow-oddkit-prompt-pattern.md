@@ -17,7 +17,7 @@ status: active
 
 # Audit-Gate Prompts Follow the oddkit Prompt Pattern — Governance Fetched at Runtime, Not Hardcoded
 
-> The agent that runs an AMS audit gate has oddkit available as an MCP tool. Voice, register, emoji palette, and the rest of the brand discipline canon are reachable by a single `oddkit_get` call. Hardcoding that canon into the system prompt — or pre-fetching it into the system prompt body at session-assembly time — is the God Prompt anti-pattern that `klappy://canon/constraints/oddkit-prompt-pattern` forbids. AMS audit gates follow upstream. Governance lives in canon. Prompts point and instruct; the agent fetches.
+> The agent that runs an AMS audit gate has oddkit available as an MCP tool. Voice, register, emoji palette, and the rest of the brand discipline canon are reachable by a single `oddkit execute{action:get}` call. Hardcoding that canon into the system prompt — or pre-fetching it into the system prompt body at session-assembly time — is the God Prompt anti-pattern that `klappy://canon/constraints/oddkit-prompt-pattern` forbids. AMS audit gates follow upstream. Governance lives in canon. Prompts point and instruct; the agent fetches.
 
 ## Description
 
@@ -32,7 +32,7 @@ Each audit-gate persona's `system_prompt_uri` resolves to a canon constraint doc
 Within that body, the §Voice and surface section (or equivalent) must:
 
 1. **Name the brand_discipline URI explicitly.** Currently `klappy://canon/voice/oddie-the-river-guide`. Future personas may point at different voice canons; the URI is the pointer, the canon is the truth.
-2. **Instruct the agent imperatively to dereference the URI before emitting voice-sensitive output.** Not "this constraint does not restate the voice canon" (descriptive, passive); but "before emitting any verdict markdown that contains emoji, river vocabulary, or stylistic register choices, call `oddkit_get` on `<brand_discipline URI>` and follow its canonical palette and discipline." Imperative phrasing is load-bearing; the agent must know it is required to fetch, not invited to.
+2. **Instruct the agent imperatively to dereference the URI before emitting voice-sensitive output.** Not "this constraint does not restate the voice canon" (descriptive, passive); but "before emitting any verdict markdown that contains emoji, river vocabulary, or stylistic register choices, call `oddkit execute{action:get}` on `<brand_discipline URI>` and follow its canonical palette and discipline." Imperative phrasing is load-bearing; the agent must know it is required to fetch, not invited to.
 3. **Forbid improvisation.** "Do not improvise emoji or register choices that are not derivable from the brand_discipline canon" is the explicit guard against training-time-prior leakage. Without this line, agents fill in palette gaps from their priors, which produces off-canon emoji like anger glyphs as bullets or arbitrary box-drawing characters in place of river vocabulary (observed on PR #90 verdict comments).
 
 These three obligations are the §Voice and surface section's contract under this constraint. They are short — three sentences total — and they encode the upstream pattern without duplicating its content. The brand_discipline canon body never appears in the system prompt; only its URI and the imperative to fetch it.

@@ -49,7 +49,7 @@ The remaining Day 3 work, plus the browser overlay scope from this session:
 **C. The wrap-up docs** — the original Day 3 Afternoon items.
 - `README.md` updated with "how to use the deployed instance" including the MCP server config snippet for Claude Code / Cursor / etc.
 - Tag `v0.1.0` once SPEC §3.1 items 4–5 + §3.2 + charter §6 all pass.
-- oddkit gauntlet pass: `oddkit_orient`, `oddkit_challenge`, `oddkit_encode` for any new foundational decisions surfaced during the build.
+- oddkit gauntlet pass: `oddkit execute{action:orient}`, `oddkit execute{action:challenge}`, `oddkit execute{action:encode}` for any new foundational decisions surfaced during the build.
 
 ---
 

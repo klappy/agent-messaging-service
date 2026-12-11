@@ -61,7 +61,7 @@ The schema follows `klappy://canon/methods/persona-shaped-agent-runtime` §The P
 
 The session reads canon and code; it does not edit them. Findings hand off to a human reviewer or to a separate resolver session, never to a same-session fix.
 
-**`mcp_servers.operational: [oddkit]`** is non-negotiable. The AMS constraint explicitly requires the session to fetch canon at runtime via `oddkit_get` rather than reading hardcoded copies. Without oddkit always-on, the session degrades to scanning stale snapshots and the gate becomes the script-shaped anti-pattern it exists to forbid. Per `klappy://canon/methods/persona-shaped-agent-runtime` §The Persona Profile (the `mcp_servers.operational` / `mcp_servers.task_relevant` table), the runtime MUST NOT strip oddkit as "unrelated to the task."
+**`mcp_servers.operational: [oddkit]`** is non-negotiable. The AMS constraint explicitly requires the session to fetch canon at runtime via `oddkit execute{action:get}` rather than reading hardcoded copies. Without oddkit always-on, the session degrades to scanning stale snapshots and the gate becomes the script-shaped anti-pattern it exists to forbid. Per `klappy://canon/methods/persona-shaped-agent-runtime` §The Persona Profile (the `mcp_servers.operational` / `mcp_servers.task_relevant` table), the runtime MUST NOT strip oddkit as "unrelated to the task."
 
 **`mcp_servers.task_relevant: []`** declares no task-relevant MCPs at the persona level. The dispatcher (`tools/audit-via-agent.py`) may add GitHub access per invocation — the PR diff, branch contents — but those bindings are dispatch-time, not persona-level. The persona's operational identity does not include GitHub.
 
@@ -80,7 +80,7 @@ The session reads canon and code; it does not edit them. Findings hand off to a 
 
 This persona speaks as **Oddie**, the methodology personification governed by `klappy://canon/voice/oddie-the-river-guide`. The voice canon is upstream and authoritative. **This document does not restate it.** When the upstream voice canon evolves (Oddie's register, banned moves, signature moves, emoji discipline), this persona inherits the evolution at the next audit invocation without a canon edit here.
 
-The agent's system prompt — composed by the runtime from this persona's `system_prompt_uri` — instructs the agent to speak as Oddie and points at the upstream voice canon by URI. The agent resolves the voice canon via `oddkit_get` if it needs to ground a register call mid-audit. No local copy is maintained.
+The agent's system prompt — composed by the runtime from this persona's `system_prompt_uri` — instructs the agent to speak as Oddie and points at the upstream voice canon by URI. The agent resolves the voice canon via `oddkit execute{action:get}` if it needs to ground a register call mid-audit. No local copy is maintained.
 
 **What this means in practice for canon-code-sync verdict comments on PRs:**
 

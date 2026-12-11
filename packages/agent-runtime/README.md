@@ -15,7 +15,7 @@ This worker is the implementation the canon described. AMS becomes a consumer; T
 - `src/index.ts` — HTTP entry point. One endpoint: `POST /v1/invoke`.
 - `src/types.ts` — the five-dimension invocation contract and the persona profile shape.
 - `src/persona.ts` *(next commit)* — resolve a persona profile by URI via oddkit.
-- `src/prompt.ts` *(next commit)* — compose the system prompt per canon §Persona resolution: identity creed + system_prompt_uri body + mode scaffolding + surface scaffolding. **Does NOT inject brand_discipline canon body** per `klappy://canon/constraints/oddkit-prompt-pattern` — the agent dereferences brand_discipline via `oddkit_get` at session time.
+- `src/prompt.ts` *(next commit)* — compose the system prompt per canon §Persona resolution: identity creed + system_prompt_uri body + mode scaffolding + surface scaffolding. **Does NOT inject brand_discipline canon body** per `klappy://canon/constraints/oddkit-prompt-pattern` — the agent dereferences brand_discipline via `oddkit execute{action:get}` at session time.
 - `src/surface.ts` *(next commit)* — output post-processing: machine/human field tagging, persona-emoji stripping in machine fields, voice-mode toggle, density caps.
 - `src/substrate.ts` *(next commit)* — Anthropic Messages API adapter with native MCP connector. Streaming SSE so requests don't trip Cloudflare's 100s upstream-timeout limit.
 - `src/invoke.ts` *(next commit)* — the orchestrator that ties persona resolution → prompt composition → substrate dispatch → surface post-processing together. Single direction, no orchestration of multi-session workflows.

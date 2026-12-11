@@ -110,7 +110,7 @@ The constraint is working when:
 
 - New MCP wrapper code added to AMS uses the appropriate SDK without prompting from the operator.
 - Any handroll in `worker/src/` that touches MCP transport, framing, or capabilities is accompanied by a plan-level justification record (in the PR description, the journal, or both) naming the P0002 criterion that applies.
-- An `oddkit_search` for "MCP wrapper" / "MCP server" / "build" / "SDK" surfaces this constraint in the top results during preflight, before the agent writes a line of MCP code.
+- An `oddkit execute{action:search}` for "MCP wrapper" / "MCP server" / "build" / "SDK" surfaces this constraint in the top results during preflight, before the agent writes a line of MCP code.
 - The recurrence count of "agent handrolled what the SDK already does" decreases monotonically across new wrapper sessions.
 
 The constraint is failing when:
